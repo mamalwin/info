@@ -1,646 +1,336 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-lang="en">
+<html lang="fa" dir="rtl" data-lang="fa" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mohammad Hossein Mohammad khani | Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="وب‌سایت شخصی محمدحسین محمدخانی؛ برنامه‌نویس پایتون و توسعه‌دهنده وب و نرم‌افزار.">
+<meta property="og:title" content="محمدحسین محمدخانی | وب‌سایت شخصی">
+<meta property="og:description" content="معرفی، مهارت‌ها، گواهی‌ها و پروژه‌های محمدحسین محمدخانی">
+<title>محمدحسین محمدخانی | وب‌سایت شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root {
---bg-main: #eef2f6;
---bg-card: #ffffff;
---bg-card-hover: #f8fafc;
---text-main: #1e293b;
---text-muted: #64748b;
---accent: #6366f1;
---accent-hover: #4f46e5;
---border: #e2e8f0;
---shadow-soft: 8px 8px 16px rgba(163, 177, 198, 0.3), -8px -8px 16px rgba(255, 255, 255, 0.8);
---shadow-inner: inset 4px 4px 8px rgba(163, 177, 198, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
---shadow-hover: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 1);
---radius-lg: 28px;
---radius-md: 20px;
---radius-sm: 12px;
---transition: 0.3s ease-in-out;
---gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+:root{color-scheme:dark;--bg:#080808;--bg2:#101010;--panel:rgba(22,22,22,.78);--panel-solid:#151515;--text:#f5f5f5;--muted:#a3a3a3;--soft:#777;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.23);--shadow:0 24px 80px rgba(0,0,0,.35);--nav:rgba(10,10,10,.78);--white:#fff;--black:#050505;--radius:26px}
+[data-theme="light"]{color-scheme:light;--bg:#f4f4f2;--bg2:#eaeae7;--panel:rgba(255,255,255,.78);--panel-solid:#fff;--text:#111;--muted:#555;--soft:#777;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.22);--shadow:0 24px 70px rgba(0,0,0,.09);--nav:rgba(248,248,246,.82);--white:#111;--black:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--text);font-family:"Vazirmatn","DM Sans",sans-serif;line-height:1.9;overflow-x:hidden;transition:background .35s,color .35s}
+html[lang="en"] body{font-family:"DM Sans","Vazirmatn",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--text);color:var(--bg)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 0%,var(--bg) 82%);opacity:.28}
+.container{width:min(1160px,calc(100% - 44px));margin-inline:auto}
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1001;pointer-events:none;direction:ltr;background:transparent}
+.scroll-progress span{display:block;width:0;height:100%;background:var(--text);box-shadow:0 0 8px rgba(255,255,255,.28);transition:width .08s linear}
+.header{position:fixed;z-index:20;top:18px;left:0;right:0;pointer-events:none}
+.nav{width:min(1160px,calc(100% - 32px));margin:auto;min-height:70px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:20px;background:var(--nav);backdrop-filter:blur(22px);box-shadow:var(--shadow);pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}
+.brand-mark{width:37px;height:37px;border:1px solid var(--line2);border-radius:12px;display:grid;place-items:center;font-family:"DM Sans",sans-serif;font-size:17px;font-weight:800;direction:ltr;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.brand-name{font-family:"DM Sans","Vazirmatn",sans-serif;font-size:14px;letter-spacing:-.4px}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .2s,border .2s,transform .2s}
+.icon-btn:hover{background:var(--panel-solid);border-color:var(--line2);transform:translateY(-2px)}
+.lang-btn{width:auto;padding:0 12px;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:800;letter-spacing:.5px}
+.menu-btn{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 95px;position:relative;isolation:isolate;overflow:hidden}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.16fr .84fr;align-items:center;gap:54px;direction:inherit}html[lang="fa"] .hero-grid{direction:rtl}html[lang="en"] .hero-grid{direction:ltr}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px;margin-bottom:25px;background:var(--panel)}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--line)}
+.hero h1.hero-name{font-size:clamp(34px,5.1vw,64px);line-height:1.2;letter-spacing:-1.7px;font-weight:900;margin-bottom:18px}
+.hero-name .name-fa,.hero-name .name-en{display:none}
+html[lang="fa"] .hero-name .name-fa{display:block;direction:rtl;white-space:nowrap;font-size:clamp(30px,5vw,62px);letter-spacing:-1.5px}
+html[lang="en"] .hero-name .name-en{display:flex;flex-direction:column;direction:ltr;align-items:flex-start;white-space:nowrap;font-size:clamp(34px,4.8vw,62px);line-height:1.05;letter-spacing:-2.2px}
+.hero-desc{max-width:630px;color:var(--muted);font-size:15px;line-height:2.2;margin:32px 0 28px}
+.hero-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.btn{min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;border:1px solid var(--line2);border-radius:14px;font-size:13px;font-weight:800;transition:transform .25s,background .25s,border .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-secondary{background:var(--panel);color:var(--text)}
+.btn-arrow{font-family:"DM Sans",sans-serif;font-size:18px;line-height:1}
+.hero-notes{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:35px;color:var(--soft);font-size:11px;font-weight:600}
+.hero-notes span{display:inline-flex;align-items:center;gap:7px}
+.hero-notes b{font-family:"DM Sans",sans-serif;color:var(--text);font-size:12px}
+.model-stage{position:relative;width:min(100%,440px);aspect-ratio:1/1;margin-inline:auto;display:grid;place-items:center;isolation:isolate}
+html[lang="fa"] .model-stage{left:-24px}
+html[lang="en"] .model-stage{right:-24px}
+.model-stage:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.17) 0%,rgba(255,255,255,.09) 29%,rgba(255,255,255,.035) 51%,transparent 73%);filter:blur(38px);z-index:-1;pointer-events:none}
+[data-theme="light"] .model-stage:before {
+    background: radial-gradient(
+        circle,
+        rgba(0,0,0,.13) 0%,
+        rgba(0,0,0,.075) 30%,
+        rgba(0,0,0,.03) 55%,
+        transparent 74%
+    );
 }
-[data-theme="dark"] {
---bg-main: #0f172a;
---bg-card: #1e293b;
---bg-card-hover: #334155;
---text-main: #f1f5f9;
---text-muted: #94a3b8;
---accent: #818cf8;
---accent-hover: #a5b4fc;
---border: #334155;
---shadow-soft: 8px 8px 16px rgba(0, 0, 0, 0.4), -8px -8px 16px rgba(255, 255, 255, 0.03);
---shadow-inner: inset 4px 4px 8px rgba(0, 0, 0, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.03);
---shadow-hover: 12px 12px 24px rgba(0, 0, 0, 0.5), -12px -12px 24px rgba(255, 255, 255, 0.05);
-}
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-font-family: 'Inter', 'Vazirmatn', sans-serif;
-background-color: var(--bg-main);
-color: var(--text-main);
-transition: background-color var(--transition), color var(--transition);
-line-height: 1.6;
-min-height: 100vh;
-overflow-x: hidden;
-}
-[data-lang="fa"] body { direction: rtl; font-family: 'Vazirmatn', sans-serif; }
-
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--bg-main); }
-::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 10px; }
-
-.top-nav {
-position: fixed;
-top: 1.5rem;
-left: 50%;
-transform: translateX(-50%);
-z-index: 1000;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-padding: 0.6rem 0.8rem;
-background: var(--bg-card);
-box-shadow: var(--shadow-soft);
-border-radius: 100px;
-max-width: calc(100vw - 2rem);
-overflow-x: auto;
-scrollbar-width: none;
-}
-.top-nav::-webkit-scrollbar { display: none; }
-
-.nav-link {
-display: inline-flex;
-align-items: center;
-padding: 0.6rem 1.2rem;
-border-radius: 100px;
-font-size: 0.85rem;
-font-weight: 700;
-color: var(--text-muted);
-text-decoration: none;
-white-space: nowrap;
-transition: all var(--transition);
-}
-.nav-link:hover { color: var(--accent); }
-.nav-link.active {
-color: var(--bg-card);
-background: var(--gradient);
-box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-}
-
-.nav-divider { width: 1px; height: 24px; background: var(--border); margin: 0 0.5rem; flex-shrink: 0; }
-
-.nav-btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 0.4rem;
-padding: 0.6rem 1rem;
-border-radius: 100px;
-font-size: 0.85rem;
-font-weight: 700;
-color: var(--text-muted);
-background: var(--bg-main);
-border: none;
-box-shadow: var(--shadow-inner);
-cursor: pointer;
-transition: all var(--transition);
-font-family: inherit;
-}
-.nav-btn:hover { color: var(--accent); box-shadow: var(--shadow-soft); }
-
-.container {
-max-width: 1150px;
-margin: 0 auto;
-padding: 8rem 1.5rem 4rem;
-position: relative;
-z-index: 1;
-display: flex;
-flex-direction: column;
-gap: 2.5rem;
-}
-
-.bento-grid {
-display: grid;
-grid-template-columns: repeat(12, 1fr);
-gap: 1.5rem;
-}
-
-.card {
-background: var(--bg-card);
-border-radius: var(--radius-lg);
-padding: 2.5rem;
-box-shadow: var(--shadow-soft);
-transition: all var(--transition);
-position: relative;
-overflow: hidden;
-}
-.card:hover {
-box-shadow: var(--shadow-hover);
-transform: translateY(-4px);
-}
-
-.hero-card {
-grid-column: span 12;
-display: flex;
-align-items: center;
-gap: 3rem;
-padding: 3rem;
-}
-[data-lang="fa"] .hero-card { flex-direction: row-reverse; }
-
-.profile-img-wrap {
-flex-shrink: 0;
-position: relative;
-}
-.profile-img {
-width: 170px;
-height: 170px;
-border-radius: 50%;
-object-fit: cover;
-border: 6px solid var(--bg-main);
-box-shadow: var(--shadow-soft);
-transition: transform var(--transition);
-}
-.hero-card:hover .profile-img { transform: scale(1.05) rotate(2deg); }
-
-.hero-info { flex: 1; }
-.hero-info h1 {
-font-size: clamp(2rem, 5vw, 3.2rem);
-font-weight: 800;
-line-height: 1.2;
-color: var(--text-main);
-margin-bottom: 0.8rem;
-letter-spacing: -0.5px;
-}
-.hero-info h1 span { color: var(--accent); }
-.hero-info p {
-font-size: 1.05rem;
-color: var(--text-muted);
-margin-bottom: 1.5rem;
-max-width: 600px;
-}
-.cert-icon-wrap {
-    flex-shrink: 0;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: var(--bg-main);
-    box-shadow: var(--shadow-inner);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 2px solid var(--bg-card);
-}
-.cert-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-.badges { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.badge {
-display: inline-flex;
-align-items: center;
-gap: 0.4rem;
-background: var(--bg-main);
-padding: 0.5rem 1rem;
-border-radius: 100px;
-font-size: 0.85rem;
-font-weight: 600;
-color: var(--text-main);
-box-shadow: var(--shadow-inner);
-}
-
-.stats-card {
-grid-column: span 12;
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 1.5rem;
-padding: 2rem;
-}
-.stat-box {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 1.5rem 1rem;
-background: var(--bg-main);
-border-radius: var(--radius-md);
-box-shadow: var(--shadow-inner);
-transition: all var(--transition);
-}
-.stat-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-.stat-box .num {
-font-size: 2.2rem;
-font-weight: 800;
-background: var(--gradient);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 0.2rem;
-}
-.stat-box .lbl { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
-
-.skills-card { grid-column: span 4; }
-.certs-card { grid-column: span 8; }
-
-.section-head {
-font-size: 1.3rem;
-font-weight: 800;
-color: var(--text-main);
-margin-bottom: 1.8rem;
-display: flex;
-align-items: center;
-gap: 0.6rem;
-}
-
-.skills-list { display: flex; flex-direction: column; gap: 0.8rem; }
-.skill-pill {
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: var(--bg-main);
-padding: 1rem 1.5rem;
-border-radius: var(--radius-md);
-font-weight: 700;
-color: var(--text-main);
-box-shadow: var(--shadow-inner);
-transition: all var(--transition);
-}
-.skill-pill:hover { color: var(--accent); transform: translateX(5px); }
-[data-lang="fa"] .skill-pill:hover { transform: translateX(-5px); }
-.skill-pill span { font-size: 0.8rem; color: var(--accent); font-weight: 800; }
-
-.cert-grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 1.2rem;
-}
-.cert-box {
-display: flex;
-align-items: flex-start;
-gap: 1rem;
-background: var(--bg-main);
-padding: 1.2rem;
-border-radius: var(--radius-md);
-box-shadow: var(--shadow-inner);
-transition: all var(--transition);
-}
-.cert-box:hover { background: var(--bg-card); box-shadow: var(--shadow-soft); transform: translateY(-2px); }
-.cert-icon {
-font-size: 1.5rem;
-background: var(--bg-card);
-padding: 0.6rem;
-border-radius: 12px;
-line-height: 1;
-box-shadow: var(--shadow-soft);
-}
-.cert-text { font-size: 0.9rem; font-weight: 600; color: var(--text-main); line-height: 1.4; }
-.cert-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; display: block; }
-
-.projects-section { grid-column: span 12; padding: 0; background: transparent; box-shadow: none; }
-.projects-section:hover { transform: none; box-shadow: none; }
-.projects-grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 1.5rem;
-}
-.project-box {
-background: var(--bg-card);
-border-radius: var(--radius-lg);
-padding: 2.5rem;
-box-shadow: var(--shadow-soft);
-transition: all var(--transition);
-display: flex;
-flex-direction: column;
-}
-.project-box:hover { box-shadow: var(--shadow-hover); transform: translateY(-6px); }
-
-.project-header { 
-display: flex; 
-align-items: center; 
-gap: 1.2rem; 
-margin-bottom: 1.5rem; 
-}
-.project-thumb {
-width: 75px;
-height: 75px;
-border-radius: 50%;
-object-fit: cover;
-border: 4px solid var(--bg-main);
-box-shadow: var(--shadow-soft);
-transition: transform var(--transition);
-flex-shrink: 0;
-}
-.project-box:hover .project-thumb { transform: scale(1.1) rotate(-5deg); }
-.project-title { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-.project-title h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin: 0; line-height: 1.2; }
-.project-title span {
-font-size: 0.75rem;
-font-weight: 800;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-color: var(--accent);
-background: var(--bg-main);
-padding: 0.2rem 0.8rem;
-border-radius: 100px;
-box-shadow: var(--shadow-inner);
-display: inline-block;
-}
-.project-box p { font-size: 0.95rem; color: var(--text-muted); flex: 1; margin-bottom: 2rem; line-height: 1.7; }
-.project-link {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 0.5rem;
-background: var(--bg-main);
-color: var(--accent);
-font-weight: 800;
-font-size: 0.9rem;
-text-decoration: none;
-padding: 0.9rem 1.5rem;
-border-radius: var(--radius-md);
-box-shadow: var(--shadow-inner);
-transition: all var(--transition);
-}
-.project-link:hover { background: var(--gradient); color: #fff; box-shadow: var(--shadow-soft); }
-
-.footer {
-grid-column: span 12;
-text-align: center;
-padding: 2rem 0;
-color: var(--text-muted);
-font-size: 0.9rem;
-font-weight: 600;
-}
-.footer a { color: var(--accent); text-decoration: none; font-weight: 800; }
-.footer a:hover { text-decoration: underline; }
-
-[data-lang="en"] .lang-fa { display: none; }
-[data-lang="fa"] .lang-en { display: none; }
-
-@media (max-width: 992px) {
-.hero-card { flex-direction: column; text-align: center; gap: 1.5rem; }
-[data-lang="fa"] .hero-card { flex-direction: column; }
-.hero-info p { margin: 0 auto 1.5rem; }
-.badges { justify-content: center; }
-.skills-card { grid-column: span 12; }
-.certs-card { grid-column: span 12; }
-.projects-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 768px) {
-.container { padding: 7rem 1rem 2rem; gap: 1.5rem; }
-.card { padding: 1.8rem; }
-.hero-card { padding: 2rem 1.5rem; }
-.profile-img { width: 130px; height: 130px; }
-.stats-card { grid-template-columns: repeat(2, 1fr); padding: 1.5rem; }
-.cert-grid { grid-template-columns: 1fr; }
-.top-nav { top: 0.5rem; padding: 0.4rem; gap: 0.2rem; }
-.nav-link { padding: 0.5rem 0.8rem; font-size: 0.75rem; }
-.nav-btn { padding: 0.5rem 0.8rem; font-size: 0.75rem; }
-.project-box { padding: 1.8rem 1.5rem; }
-.project-header { flex-direction: row; align-items: flex-start; gap: 1rem; }
-.project-thumb { width: 60px; height: 60px; }
-.project-title h3 { font-size: 1.15rem; }
-}
+.hero-animation{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 52px rgba(0,0,0,.2));animation:heroFloat 7s ease-in-out infinite;will-change:transform}
+.model-caption{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:9px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);backdrop-filter:blur(16px);font-family:"DM Sans","Vazirmatn",sans-serif;font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+@keyframes heroFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-13px) scale(1.015)}}
+.section{padding:105px 0;position:relative}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:38px}
+.section-kicker{font-family:"DM Sans","Vazirmatn",sans-serif;font-size:10px;font-weight:800;letter-spacing:2.4px;color:var(--soft);text-transform:uppercase;margin-bottom:9px}
+.section-title{font-size:clamp(29px,4vw,43px);font-weight:900;line-height:1.35;letter-spacing:-1.3px}
+.section-desc{color:var(--muted);font-size:13px;max-width:440px;line-height:2.1}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.about-card{padding:30px}
+.about-card h3{font-size:18px;font-weight:800;margin-bottom:14px}
+.about-card p{color:var(--muted);font-size:13px;line-height:2.25}
+.info-list{display:grid;gap:0;margin-top:23px}
+.info-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.info-row:last-child{border-bottom:0;padding-bottom:0}
+.info-row span:first-child{color:var(--soft)}
+.info-row strong{font-weight:700;text-align:end}
+.about-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.highlight{padding:18px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025)}
+[data-theme="light"] .highlight{background:rgba(0,0,0,.018)}
+.highlight strong{display:block;font:800 22px "DM Sans",sans-serif;margin-bottom:4px}
+.highlight span{font-size:11px;color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill{padding:22px 19px;min-height:160px;transition:transform .25s,border .25s}
+.skill:hover,.certificate:hover,.project-card:hover{transform:translateY(-5px);border-color:var(--line2)}
+.skill-index{font:700 11px "DM Sans",sans-serif;color:var(--soft);letter-spacing:1px}
+.skill h3{font:800 19px "DM Sans","Vazirmatn",sans-serif;margin:19px 0 5px;letter-spacing:-.4px}
+html[lang="fa"] .skill h3{font-family:"Vazirmatn",sans-serif}
+.skill p{font-size:11px;color:var(--muted)}
+.skill-line{height:3px;background:var(--line);border-radius:9px;margin-top:20px;overflow:hidden}
+.skill-line span{display:block;height:100%;width:var(--level);background:var(--text);border-radius:9px;opacity:.8}
+.projects-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.project-card{padding:27px;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:25px;transition:transform .25s,border .25s}
+.project-symbol{width:82px;height:82px;border:1px solid var(--line2);border-radius:24px;display:grid;place-items:center;font:800 33px "DM Sans",sans-serif;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.14);overflow:hidden}.project-symbol img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.project-type{font:800 10px "DM Sans","Vazirmatn",sans-serif;letter-spacing:1.8px;color:var(--soft);text-transform:uppercase}
+.project-card h3{font-size:23px;font-weight:900;margin:5px 0 6px}
+.project-card p{font-size:12px;color:var(--muted);max-width:670px;line-height:2.1}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.project-tags span{font:700 10px "DM Sans",sans-serif;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.project-link{width:45px;height:45px;border:1px solid var(--line2);border-radius:14px;display:grid;place-items:center;font:700 19px "DM Sans",sans-serif;transition:background .2s,transform .2s}
+.project-link:hover{background:var(--text);color:var(--bg);transform:translateY(-3px)}
+.certificate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.certificate{padding:23px;min-height:185px;transition:transform .25s,border .25s}
+.cert-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cert-icon{width:43px;height:43px;border:1px solid var(--line2);border-radius:14px;display:grid;place-items:center;font:800 17px "DM Sans",sans-serif}.cert-logo-link{width:43px;height:43px;border:1px solid var(--line);border-radius:50%;padding:3px;display:grid;place-items:center;overflow:hidden;transition:transform .2s,border-color .2s}.cert-logo-link:hover{transform:translateY(-2px) scale(1.04);border-color:var(--line2)}.cert-logo-link img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(1)}
+.certificate h3{font-size:14px;line-height:1.8;font-weight:800;margin-bottom:8px}
+.certificate p{font-size:11px;color:var(--muted)}
+.contact-panel{padding:38px;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative}
+.contact-panel:after{content:"";position:absolute;width:260px;height:260px;border:1px solid var(--line);border-radius:50%;left:-90px;bottom:-170px;box-shadow:0 0 0 25px rgba(255,255,255,.015),0 0 0 55px rgba(255,255,255,.012);pointer-events:none}
+.contact-copy{max-width:560px;position:relative;z-index:1}
+.contact-copy h3{font-size:clamp(25px,4vw,37px);line-height:1.4;font-weight:900;margin-bottom:10px}
+.contact-copy p{font-size:12px;color:var(--muted);line-height:2.2}
+.contact-links{display:flex;flex-direction:column;gap:10px;min-width:220px;position:relative;z-index:1}
+.contact-link{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);font-size:12px;font-weight:800;transition:background .2s,border .2s,transform .2s}
+[data-theme="light"] .contact-link{background:rgba(0,0,0,.018)}
+.contact-link:hover{background:var(--panel-solid);border-color:var(--line2);transform:translateX(-3px)}
+html[lang="en"] .contact-link:hover{transform:translateX(3px)}
+.contact-link small{display:block;color:var(--soft);font:500 10px "DM Sans",sans-serif}
+.contact-link .out{font:700 18px "DM Sans",sans-serif;color:var(--muted)}
+.footer{padding:30px 0 35px;border-top:1px solid var(--line);color:var(--soft);font-size:10px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr .8fr;gap:20px}.hero h1{font-size:clamp(39px,7vw,62px)}.skills-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr 1fr}.certificate-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.container{width:min(100% - 32px,560px)}.header{top:10px}.nav{width:calc(100% - 20px);min-height:62px;padding:8px 10px}.brand-name{font-size:12px}.brand-mark{width:34px;height:34px}.menu-btn{display:grid}.nav-links{position:absolute;top:72px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:17px;background:var(--nav);backdrop-filter:blur(22px);box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{padding:11px 13px;border-radius:10px}.nav-links a:hover{background:var(--panel-solid)}.hero{min-height:auto;padding:132px 0 72px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-content{text-align:center}.hero .eyebrow{margin-bottom:20px}.hero h1.hero-name{font-size:clamp(30px,8.5vw,45px);letter-spacing:-1px}.hero-name .name-fa{font-size:clamp(27px,8.4vw,42px)!important;letter-spacing:-1.2px!important}.hero-name .name-en{font-size:clamp(31px,9vw,48px)!important;letter-spacing:-1.4px!important;align-items:center!important}.hero-desc{font-size:13px;margin:27px auto 23px}.hero-buttons,.hero-notes{justify-content:center}.hero-notes{gap:12px}.model-stage{width:min(78vw,330px);margin-top:5px;left:auto;right:auto}.model-stage:before{inset:-12%;filter:blur(32px)}.model-caption{bottom:3%}.section{padding:72px 0}.section-head{display:block;margin-bottom:25px}.section-desc{margin-top:10px}.about-grid{grid-template-columns:1fr}.about-card{padding:23px}.skills-grid{gap:10px}.skill{padding:17px;min-height:148px}.skill h3{font-size:17px}.project-card{grid-template-columns:62px 1fr;gap:15px;padding:20px}.project-symbol{width:60px;height:60px;border-radius:18px;font-size:25px}.cert-head{margin-bottom:14px}.project-link{grid-column:2;grid-row:2;width:40px;height:40px}.project-main{grid-column:2}.certificate-grid{grid-template-columns:1fr}.certificate{min-height:auto}.contact-panel{padding:25px;display:block}.contact-links{margin-top:23px}.footer-inner{flex-direction:column;text-align:center}}
+@media(max-width:390px){.nav-actions{gap:5px}.icon-btn{width:35px;height:35px}.lang-btn{padding:0 9px}.skills-grid{grid-template-columns:1fr 1fr}.hero h1.hero-name{font-size:32px}.hero-name .name-fa{font-size:clamp(25px,8.2vw,32px)!important}.hero-name .name-en{font-size:clamp(29px,8.5vw,34px)!important}}
 </style>
 </head>
 <body>
-
-<nav class="top-nav" id="navbar">
-<a href="#home" class="nav-link active" data-section="home">
-<span class="lang-en">Home</span><span class="lang-fa">خانه</span>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<header class="header">
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#home" aria-label="Mohammad Hossein Mohammadkhani">
+<span class="brand-mark">M.</span><span class="brand-name">MOHAMMADKHANI</span>
 </a>
-<a href="#skills" class="nav-link" data-section="skills">
-<span class="lang-en">Skills</span><span class="lang-fa">مهارت‌ها</span>
-</a>
-<a href="#certs" class="nav-link" data-section="certs">
-<span class="lang-en">Certificates</span><span class="lang-fa">مدارک</span>
-</a>
-<a href="#projects" class="nav-link" data-section="projects">
-<span class="lang-en">Projects</span><span class="lang-fa">پروژه‌ها</span>
-</a>
-<span class="nav-divider"></span>
-<button class="nav-btn" id="langToggle" aria-label="Toggle language">
-<span id="langLabel">FA</span>
-</button>
-<button class="nav-btn" id="themeToggle" aria-label="Toggle theme">
-<span id="themeIcon">🌙</span>
-</button>
+<div class="nav-links" id="navLinks">
+<a href="#home" class="active"><span data-fa="خانه" data-en="Home">خانه</span></a>
+<a href="#about"><span data-fa="درباره من" data-en="About">درباره من</span></a>
+<a href="#skills"><span data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</span></a>
+<a href="#projects"><span data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</span></a>
+<a href="#certificates"><span data-fa="گواهی‌ها" data-en="Certificates">گواهی‌ها</span></a>
+<a href="#contact"><span data-fa="ارتباط" data-en="Contact">ارتباط</span></a>
+</div>
+<div class="nav-actions">
+<button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Change language">EN</button>
+<button class="icon-btn" id="themeToggle" type="button" aria-label="Change theme"><span id="themeIcon">☼</span></button>
+<button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
 </nav>
-
-<div class="container">
-<div class="bento-grid">
-
-<header class="card hero-card" id="home">
-<div class="profile-img-wrap">
-<img src="https://cdn.imgurl.ir/uploads/q3374_mamal.jpg" alt="MAMAL" class="profile-img" onerror="this.style.display='none'" />
-</div>
-<div class="hero-info">
-<h1><span>Mohammad Hossein</span><br/>Mohammad khani</h1>
-<p>
-<span class="lang-en">A passionate 17-year-old Full-Stack Developer and Python Craftsman, transforming complex ideas into elegant, high-performance web and software solutions.</span>
-<span class="lang-fa">یک توسعه‌دهنده فول‌استک و متخصص پایتون ۱۷ ساله با اشتیاق فراوان، که ایده‌های پیچیده را به راه‌حل‌های نرم‌افزاری و وب زیبا و با کارایی بالا تبدیل می‌کند.</span>
-</p>
-<div class="badges">
-<span class="badge">📍 <span class="lang-en">Tehran, Iran</span><span class="lang-fa">تهران، ایران</span></span>
-<span class="badge">🏛 <span class="lang-en">Roots in Tabriz</span><span class="lang-fa">اصالتاً تبریز</span></span>
-<span class="badge">⏳ <span class="lang-en">Developer since the age of 12</span><span class="lang-fa">توسعه‌دهنده از ۱۲ سالگی</span></span>
-</div>
-</div>
 </header>
-
-<div class="card stats-card">
-<div class="stat-box">
-<span class="num">6+</span>
-<span class="lbl"><span class="lang-en">Years of Experience</span><span class="lang-fa">سال تجربه کدنویسی</span></span>
+<main>
+<section class="hero" id="home">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="container hero-grid">
+<div class="hero-content reveal">
+<h1 class="hero-name"><span class="name-fa">محمدحسین محمدخانی</span><span class="name-en"><span>Mohammad Hossein</span><span>Mohammadkhani</span></span></h1>
+<p class="hero-desc" data-fa="برنامه‌نویس و توسعه‌دهنده‌ای علاقه‌مند به ساخت ابزارهای کاربردی، ربات‌ها و تجربه‌های وب. از ایده‌پردازی تا پیاده‌سازی، روی تبدیل مسائل واقعی به راهکارهای نرم‌افزاری تمرکز می‌کنم." data-en="A developer passionate about building useful tools, bots, and web experiences. From concept to implementation, I focus on turning real-world problems into practical software solutions.">برنامه‌نویس و توسعه‌دهنده‌ای علاقه‌مند به ساخت ابزارهای کاربردی، ربات‌ها و تجربه‌های وب. از ایده‌پردازی تا پیاده‌سازی، روی تبدیل مسائل واقعی به راهکارهای نرم‌افزاری تمرکز می‌کنم.</p>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="#projects"><span data-fa="مشاهده پروژه‌ها" data-en="Explore projects">مشاهده پروژه‌ها</span><span class="btn-arrow">↙</span></a>
+<a class="btn btn-secondary" href="#contact"><span data-fa="راه‌های ارتباطی" data-en="Get in touch">راه‌های ارتباطی</span><span class="btn-arrow">↗</span></a>
 </div>
-<div class="stat-box">
-<span class="num">2</span>
-<span class="lbl"><span class="lang-en">Live Projects</span><span class="lang-fa">پروژه فعال</span></span>
+<div class="hero-notes"><span><b>01</b><span data-fa="شروع برنامه‌نویسی از ۱۲ سالگی" data-en="Coding since age 12">شروع برنامه‌نویسی از ۱۲ سالگی</span></span><span><b>02</b><span data-fa="تمرکز بر Python و توسعه وب" data-en="Focused on Python & web development">تمرکز بر Python و توسعه وب</span></span></div>
 </div>
-<div class="stat-box">
-<span class="num">4</span>
-<span class="lbl"><span class="lang-en">Certifications</span><span class="lang-fa">مدرک تخصصی</span></span>
-</div>
-<div class="stat-box">
-<span class="num">5</span>
-<span class="lbl"><span class="lang-en">Tech Languages</span><span class="lang-fa">زبان برنامه‌نویسی</span></span>
-</div>
-</div>
-
-<div class="card skills-card" id="skills">
-<h2 class="section-head">
-<span>⚡</span> <span class="lang-en">Specialties</span><span class="lang-fa">تخصص‌ها و حرفه‌ها</span>
-</h2>
-<div class="skills-list">
-<div class="skill-pill">Python <span>Expert</span></div>
-<div class="skill-pill">JavaScript <span>Advanced</span></div>
-<div class="skill-pill">PHP <span>Advanced</span></div>
-<div class="skill-pill">HTML & CSS<span>Expert</span></div>
+<div class="model-stage reveal" aria-label="Animated profile image">
+<img class="hero-animation" src="hero-animation.gif" alt="Animated visual" onerror="this.style.display='none'">
+<div class="model-caption">MOHAMMAD HOSSEIN · DEVELOPER</div>
 </div>
 </div>
-
-<div class="card certs-card" id="certs">
-<h2 class="section-head">
-<span>🎓</span> <span class="lang-en">Professional Certificates</span><span class="lang-fa">مدارک حرفه‌ای</span>
-</h2>
-<div class="cert-grid">
-<div class="cert-box">
-<div class="cert-icon-wrap">
-    <img src="https://cdn.imgurl.ir/uploads/u725349_.jpg" alt="Cert" class="cert-img" onerror="this.style.display='none'" />
+</section>
+<section class="section" id="about">
+<div class="container">
+<div class="section-head reveal"><div><div class="section-kicker">01 / ABOUT</div><h2 class="section-title" data-fa="درباره من" data-en="A little about me">درباره من</h2></div><p class="section-desc" data-fa="مسیر من با کنجکاوی برای فهمیدن اینکه نرم‌افزارها چطور ساخته می‌شوند شروع شد و با ساختن پروژه‌های واقعی ادامه پیدا کرد." data-en="My journey began with curiosity about how software works, and it has continued through building real projects.">مسیر من با کنجکاوی برای فهمیدن اینکه نرم‌افزارها چطور ساخته می‌شوند شروع شد و با ساختن پروژه‌های واقعی ادامه پیدا کرد.</p></div>
+<div class="about-grid">
+<article class="panel about-card reveal">
+<h3 data-fa="داستان من" data-en="My story">داستان من</h3>
+<p data-fa="برنامه‌نویسی را از ۱۲ سالگی با پایتون شروع کردم. به‌مرور توسعه وب و ساخت ربات‌ها را هم دنبال کردم و مهارت‌هایم را در زبان‌ها و ابزارهای مختلف گسترش دادم. از یادگیری عمیق، حل مسئله و تبدیل ایده‌ها به ابزارهایی که واقعاً استفاده می‌شوند لذت می‌برم." data-en="I started programming with Python at the age of 12. Over time, I expanded into web development and bot building, growing my skills across different languages and tools. I enjoy deep learning, problem-solving, and turning ideas into tools people can actually use.">برنامه‌نویسی را از ۱۲ سالگی با پایتون شروع کردم. به‌مرور توسعه وب و ساخت ربات‌ها را هم دنبال کردم و مهارت‌هایم را در زبان‌ها و ابزارهای مختلف گسترش دادم. از یادگیری عمیق، حل مسئله و تبدیل ایده‌ها به ابزارهایی که واقعاً استفاده می‌شوند لذت می‌برم.</p>
+<div class="about-highlights"><div class="highlight"><strong>12</strong><span data-fa="سالگی؛ آغاز مسیر کدنویسی" data-en="Age when I started coding">سالگی؛ آغاز مسیر کدنویسی</span></div><div class="highlight"><strong>05</strong><span data-fa="فناوری‌های اصلی" data-en="Core technologies">فناوری‌های اصلی</span></div></div>
+</article>
+<article class="panel about-card reveal">
+<h3 data-fa="اطلاعات و مسیر" data-en="Profile & focus">اطلاعات و مسیر</h3>
+<p data-fa="تمرکز اصلی من روی برنامه‌نویسی، توسعه ابزارهای کاربردی، ساخت ربات و طراحی تجربه‌های دیجیتال است. در هر پروژه تلاش می‌کنم کد قابل نگهداری، تجربه کاربری روشن و عملکرد قابل‌اعتماد داشته باشم." data-en="My main focus is programming, building practical tools and bots, and creating digital experiences. In every project, I aim for maintainable code, clear user experience, and reliable performance.">تمرکز اصلی من روی برنامه‌نویسی، توسعه ابزارهای کاربردی، ساخت ربات و طراحی تجربه‌های دیجیتال است. در هر پروژه تلاش می‌کنم کد قابل نگهداری، تجربه کاربری روشن و عملکرد قابل‌اعتماد داشته باشم.</p>
+<div class="info-list">
+<div class="info-row"><span data-fa="نام" data-en="Name">نام</span><strong data-fa="محمدحسین محمدخانی" data-en="Mohammad Hossein Mohammadkhani">محمدحسین محمدخانی</strong></div>
+<div class="info-row"><span data-fa="شروع برنامه‌نویسی" data-en="Started coding">شروع برنامه‌نویسی</span><strong data-fa="۱۲ سالگی" data-en="Age 12">۱۲ سالگی</strong></div>
+<div class="info-row"><span data-fa="زبان‌ها" data-en="Languages">زبان‌ها</span><strong>Python · JavaScript · PHP</strong></div>
+<div class="info-row"><span data-fa="توسعه وب" data-en="Web development">توسعه وب</span><strong>HTML · CSS · JavaScript</strong></div>
 </div>
-<div>
-<div class="cert-text">
-<span class="lang-en">Introduction to Emerging Technologies</span>
-<span class="lang-fa">آشنایی با فناوری‌های نوظهور</span>
-</div>
-<span class="cert-sub">Sharif University</span>
-</div>
-</div>
-<div class="cert-box">
-<div class="cert-icon-wrap">
-    <img src="https://cdn.imgurl.ir/uploads/u725349_.jpg" alt="Cert" class="cert-img" onerror="this.style.display='none'" />
-</div>
-<div>
-<div class="cert-text">
-<span class="lang-en">Python & Artificial Intelligence Algorithms</span>
-<span class="lang-fa">پایتون (الگوریتم هوش‌مصنوعی)</span>
-</div>
-<span class="cert-sub">Sharif University</span>
+</article>
 </div>
 </div>
-<div class="cert-box">
-<div class="cert-icon-wrap">
-    <img src="https://cdn.imgurl.ir/uploads/u725349_.jpg" alt="Cert" class="cert-img" onerror="this.style.display='none'" />
-</div>
-<div>
-<div class="cert-text">
-<span class="lang-en">Python & Data Analysis Algorithms</span>
-<span class="lang-fa">پایتون (الگوریتم تحلیل‌داده)</span>
-</div>
-<span class="cert-sub">Sharif University</span>
-</div>
-</div>
-<div class="cert-box">
-<div class="cert-icon-wrap">
-    <img src="https://cdn.imgurl.ir/uploads/u725349_.jpg" alt="Cert" class="cert-img" onerror="this.style.display='none'" />
-</div>
-<div>
-<div class="cert-text">
-<span class="lang-en">Python & Machine Learning Algorithms</span>
-<span class="lang-fa">پایتون (الگوریتم یادگیری‌ماشین)</span>
-</div>
-<span class="cert-sub">Sharif University</span>
+</section>
+<section class="section" id="skills">
+<div class="container">
+<div class="section-head reveal"><div><div class="section-kicker">02 / TOOLKIT</div><h2 class="section-title" data-fa="مهارت‌ها و تخصص‌ها" data-en="Skills & specialties">مهارت‌ها و تخصص‌ها</h2></div><p class="section-desc" data-fa="زبان‌ها و فناوری‌هایی که برای توسعه نرم‌افزار، وب‌سایت و ربات از آن‌ها استفاده می‌کنم." data-en="Languages and technologies I use to build software, websites, and bots.">زبان‌ها و فناوری‌هایی که برای توسعه نرم‌افزار، وب‌سایت و ربات از آن‌ها استفاده می‌کنم.</p></div>
+<div class="skills-grid">
+<article class="panel skill reveal"><span class="skill-index">01 / CORE</span><h3>Python</h3><p data-fa="برنامه‌نویسی و توسعه ربات" data-en="Programming & bot development">برنامه‌نویسی و توسعه ربات</p><div class="skill-line"><span style="--level:94%"></span></div></article>
+<article class="panel skill reveal"><span class="skill-index">02 / WEB</span><h3>HTML & CSS</h3><p data-fa="ساختار و طراحی رابط وب" data-en="Web structure & interface styling">ساختار و طراحی رابط وب</p><div class="skill-line"><span style="--level:88%"></span></div></article>
+<article class="panel skill reveal"><span class="skill-index">03 / WEB</span><h3>JavaScript</h3><p data-fa="تعامل و منطق سمت کاربر" data-en="Client-side logic & interaction">تعامل و منطق سمت کاربر</p><div class="skill-line"><span style="--level:84%"></span></div></article>
+<article class="panel skill reveal"><span class="skill-index">04 / BACKEND</span><h3>PHP</h3><p data-fa="توسعه سمت سرور" data-en="Server-side development">توسعه سمت سرور</p><div class="skill-line"><span style="--level:78%"></span></div></article>
 </div>
 </div>
-</div>
-</div>
-
-<div class="projects-section" id="projects">
-<h2 class="section-head" style="margin-bottom: 1.5rem; padding: 0 0.5rem;">
-<span>🚀</span> <span class="lang-en">Featured Projects</span><span class="lang-fa">پروژه‌های شاخص</span>
-</h2>
+</section>
+<section class="section" id="projects">
+<div class="container">
+<div class="section-head reveal"><div><div class="section-kicker">03 / SELECTED WORK</div><h2 class="section-title" data-fa="پروژه منتخب" data-en="Featured project">پروژه منتخب</h2></div><p class="section-desc" data-fa="یکی از پروژه‌هایی که روی توسعه آن کار کرده‌ام." data-en="A project I have worked on and continue to develop.">یکی از پروژه‌هایی که روی توسعه آن کار کرده‌ام.</p></div>
 <div class="projects-grid">
-<div class="project-box">
-<div class="project-header">
-<img src="https://cdn.imgurl.ir/uploads/d82960_.jpg" alt="PasBan" class="project-thumb" onerror="this.style.display='none'" />
-<div class="project-title">
-<h3><span class="lang-en">PasBan Manager</span><span class="lang-fa">مدیریت گروه پاسبان</span></h3>
-<span><span class="lang-en">Bale Bot</span><span class="lang-fa">ربات بله</span></span>
+<article class="panel project-card reveal">
+<div class="project-symbol"><img src="https://cdn.imgurl.ir/uploads/d82960_.jpg" alt="PasBan profile" loading="lazy"></div>
+<div class="project-main"><div class="project-type" data-fa="ربات مدیریت گروه · بله" data-en="Group management bot · Bale">ربات مدیریت گروه · بله</div><h3>PasBan Manager</h3><p data-fa="پاسبان، ربات مدیریت گروه در پیام‌رسان بله است که برای نظم‌دهی، مدیریت اعضا و فراهم‌کردن محیطی امن‌تر و منظم‌تر برای گروه‌ها طراحی شده است." data-en="PasBan is a Bale group management bot designed to help administrators organize communities, manage members, and maintain a safer, more orderly group environment.">پاسبان، ربات مدیریت گروه در پیام‌رسان بله است که برای نظم‌دهی، مدیریت اعضا و فراهم‌کردن محیطی امن‌تر و منظم‌تر برای گروه‌ها طراحی شده است.</p><div class="project-tags"><span>Python</span><span data-fa="مدیریت گروه" data-en="Group management">مدیریت گروه</span><span data-fa="ربات بله" data-en="Bale bot">ربات بله</span></div></div>
+<a class="project-link" href="https://ble.ir/PasBanRobot" target="_blank" rel="noopener noreferrer" aria-label="Open PasBan Manager">↗</a>
+</article>
 </div>
 </div>
-<p>
-<span class="lang-en">A comprehensive and powerful Bale bot designed to streamline group management, ensuring a secure, organized, and interactive environment for your community.</span>
-<span class="lang-fa">یک ربات بله قدرتمند و جامع که برای ساده‌سازی مدیریت گروه طراحی شده است و محیطی امن، منظم و تعاملی را برای جامعه شما تضمین می‌کند.</span>
-</p>
-<a href="https://ble.ir/PasBanRobot" target="_blank" class="project-link">
-<span class="lang-en">Explore Bot</span><span class="lang-fa">مشاهده ربات</span>
-</a>
+</section>
+<section class="section" id="certificates">
+<div class="container">
+<div class="section-head reveal"><div><div class="section-kicker">04 / LEARNING JOURNEY</div><h2 class="section-title" data-fa="گواهی‌ها و دوره‌ها" data-en="Certificates & courses">گواهی‌ها و دوره‌ها</h2></div><p class="section-desc" data-fa="بخشی از مسیر آموزشی و دوره‌های تخصصی مرتبط با برنامه‌نویسی." data-en="Selected courses and certificates related to programming and computer science.">بخشی از مسیر آموزشی و دوره‌های تخصصی مرتبط با برنامه‌نویسی.</p></div>
+<div class="certificate-grid">
+<article class="panel certificate reveal"><div class="cert-head"><div class="cert-icon">01</div><a class="cert-logo-link" href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology official website"><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Sharif-University-of-Technology.jpg" alt="Sharif University of Technology logo" loading="lazy"></a></div><h3 data-fa="پایتون و الگوریتم‌های هوش مصنوعی" data-en="Python & Artificial Intelligence Algorithms">پایتون و الگوریتم‌های هوش مصنوعی</h3><p>Sharif University of Technology</p></article>
+<article class="panel certificate reveal"><div class="cert-head"><div class="cert-icon">02</div><a class="cert-logo-link" href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology official website"><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Sharif-University-of-Technology.jpg" alt="Sharif University of Technology logo" loading="lazy"></a></div><h3 data-fa="پایتون و الگوریتم‌های تحلیل داده" data-en="Python & Data Analysis Algorithms">پایتون و الگوریتم‌های تحلیل داده</h3><p>Sharif University of Technology</p></article>
+<article class="panel certificate reveal"><div class="cert-head"><div class="cert-icon">03</div><a class="cert-logo-link" href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology official website"><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Sharif-University-of-Technology.jpg" alt="Sharif University of Technology logo" loading="lazy"></a></div><h3 data-fa="پایتون و الگوریتم‌های یادگیری ماشین" data-en="Python & Machine Learning Algorithms">پایتون و الگوریتم‌های یادگیری ماشین</h3><p>Sharif University of Technology</p></article>
+<article class="panel certificate reveal"><div class="cert-head"><div class="cert-icon">04</div><a class="cert-logo-link" href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology official website"><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Sharif-University-of-Technology.jpg" alt="Sharif University of Technology logo" loading="lazy"></a></div><h3 data-fa="دوره کارآفرینی و آشنایی با فناوری‌های نوظهور" data-en="Entrepreneurship course and introduction to emerging technologies">دوره کارآفرینی و آشنایی با فناوری‌های نوظهور</h3><p>Sharif University of Technology</p></article>
+</div>
+</div>
+</section>
+<section class="section" id="contact">
+<div class="container">
+<div class="section-head reveal"><div><div class="section-kicker">05 / CONTACT</div><h2 class="section-title" data-fa="ارتباط با من" data-en="Let's connect">ارتباط با من</h2></div></div>
+<div class="panel contact-panel reveal">
+<div class="contact-copy"><h3 data-fa="ایده‌ای برای همکاری داری؟" data-en="Have an idea to build together?">ایده‌ای برای همکاری داری؟</h3><p data-fa="برای گفتگو درباره پروژه‌ها، پیشنهاد همکاری یا پرسیدن سؤال، از طریق پیام‌رسان‌های زیر با من در ارتباط باش." data-en="For project discussions, collaboration opportunities, or questions, feel free to reach out through the platforms below.">برای گفتگو درباره پروژه‌ها، پیشنهاد همکاری یا پرسیدن سؤال، از طریق پیام‌رسان‌های زیر با من در ارتباط باش.</p></div>
+<div class="contact-links">
+<a class="contact-link" href="https://ble.ir/MAMPY" target="_blank" rel="noopener noreferrer"><span>Bale<small>ble.ir/MAMPY</small></span><span class="out">↗</span></a>
+<a class="contact-link" href="https://t.me/MAMAL_WIN" target="_blank" rel="noopener noreferrer"><span>Telegram<small>@MAMAL_WIN</small></span><span class="out">↗</span></a>
 </div>
 </div>
 </div>
-
-<footer class="footer">
-<p>
-<span class="lang-en">© 2026 — All rights reserved<a href="#"></a></span>
-<span class="lang-fa">© 2026 — تمامی حقوق محفوظ است<a href="#"></a></span>
-</p>
-</footer>
-
-</div>
-</div>
-
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> <span data-fa="محمدحسین محمدخانی · تمامی حقوق محفوظ است." data-en="Mohammad Hossein Mohammadkhani · All rights reserved.">محمدحسین محمدخانی · تمامی حقوق محفوظ است.</span></span><a href="#home"><span data-fa="بازگشت به بالا ↑" data-en="Back to top ↑">بازگشت به بالا ↑</span></a></div></footer>
 <script>
-(function () {
-  var html = document.documentElement;
-  var themeToggle = document.getElementById('themeToggle');
-  var themeIcon = document.getElementById('themeIcon');
-  var langToggle = document.getElementById('langToggle');
-  var langLabel = document.getElementById('langLabel');
-  var navLinks = document.querySelectorAll('.nav-link');
-  var sections = document.querySelectorAll('header[id], .card[id], .projects-section[id]');
-
-  var storedTheme = localStorage.getItem('theme');
-  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  var currentTheme = storedTheme || (prefersDark ? 'dark' : 'light');
-  html.setAttribute('data-theme', currentTheme);
-  themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-
-  themeToggle.addEventListener('click', function () {
-    var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
-  });
-
-  var storedLang = localStorage.getItem('lang') || 'en';
-  html.setAttribute('data-lang', storedLang);
-  html.setAttribute('lang', storedLang === 'fa' ? 'fa' : 'en');
-  langLabel.textContent = storedLang === 'en' ? 'FA' : 'EN';
-
-  langToggle.addEventListener('click', function () {
-    var next = html.getAttribute('data-lang') === 'en' ? 'fa' : 'en';
-    html.setAttribute('data-lang', next);
-    html.setAttribute('lang', next === 'fa' ? 'fa' : 'en');
-    localStorage.setItem('lang', next);
-    langLabel.textContent = next === 'en' ? 'FA' : 'EN';
-  });
-
-  navLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      var target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        var offset = 100;
-        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({ top: top, behavior: 'smooth' });
-      }
-      navLinks.forEach(function (l) { l.classList.remove('active'); });
-      link.classList.add('active');
-    });
-  });
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        var id = entry.target.id;
-        navLinks.forEach(function (l) {
-          l.classList.toggle('active', l.getAttribute('data-section') === id);
-        });
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-
-  sections.forEach(function (s) { if (s.id) observer.observe(s); });
+(()=>{
+const root=document.documentElement;
+const langButton=document.getElementById('langToggle');
+const themeButton=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+const menuButton=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+const titleFa='محمدحسین محمدخانی | وب‌سایت شخصی';
+const titleEn='Mohammad Hossein Mohammadkhani | Personal Website';
+const descFa='وب‌سایت شخصی محمدحسین محمدخانی؛ برنامه‌نویس پایتون و توسعه‌دهنده وب و نرم‌افزار.';
+const descEn='Personal website of Mohammad Hossein Mohammadkhani, Python programmer and web/software developer.';
+function setLang(lang){
+root.dataset.lang=lang;root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
+langButton.textContent=lang==='fa'?'EN':'فا';
+langButton.setAttribute('aria-label',lang==='fa'?'Switch to English':'تغییر زبان به فارسی');
+document.title=lang==='fa'?titleFa:titleEn;
+document.querySelector('meta[name="description"]').content=lang==='fa'?descFa:descEn;
+document.querySelectorAll('[data-fa][data-en]').forEach(el=>{el.textContent=el.getAttribute(lang==='fa'?'data-fa':'data-en')});
+navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');
+if(window.portfolioScene&&window.portfolioScene.placeCore)window.portfolioScene.placeCore(lang);
+try{localStorage.setItem('portfolio-language',lang)}catch(e){}
+}
+function setTheme(theme){
+root.dataset.theme=theme;themeIcon.textContent=theme==='dark'?'☼':'☾';
+themeButton.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');
+try{localStorage.setItem('portfolio-theme',theme)}catch(e){}
+if(window.portfolioScene&&window.portfolioScene.material){
+    const dark=theme==='dark';
+    window.portfolioScene.material.color.set(dark?0xffffff:0x383838);
+    window.portfolioScene.particlesMaterial.color.set(dark?0xffffff:0x555555);
+    window.portfolioScene.material.opacity=dark?.6:.65;
+    window.portfolioScene.particlesMaterial.opacity=dark?.46:.48;
+}
+}
+let initialLang='fa',initialTheme='dark';
+try{initialLang=localStorage.getItem('portfolio-language')||'fa';initialTheme=localStorage.getItem('portfolio-theme')||'dark'}catch(e){}
+setLang(initialLang);setTheme(initialTheme);
+langButton.addEventListener('click',()=>setLang(root.lang==='fa'?'en':'fa'));
+themeButton.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const scrollProgress=document.getElementById('scrollProgress');
+function updateScrollProgress(){const maxScroll=document.documentElement.scrollHeight-window.innerHeight;const progress=maxScroll>0?Math.min(100,Math.max(0,window.scrollY/maxScroll*100)):0;scrollProgress.style.width=progress+'%'}
+updateScrollProgress();
+window.addEventListener('scroll',updateScrollProgress,{passive:true});
+window.addEventListener('resize',updateScrollProgress,{passive:true});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+const sections=[...document.querySelectorAll('main section[id]')];
+const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section=>navObserver.observe(section));
+if(window.THREE){
+const canvas=document.getElementById('bg');
+const hero=document.getElementById('home');
+try{
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(62,hero.clientWidth/hero.clientHeight,.1,1000);camera.position.z=31;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(hero.clientWidth,hero.clientHeight);renderer.setClearColor(0x000000,0);
+const pointsGeometry=new THREE.BufferGeometry();const count=window.innerWidth<650?900:2400;const positions=new Float32Array(count*3);
+for(let i=0;i<count*3;i++)positions[i]=(Math.random()-.5)*100;
+pointsGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const particlesMaterial=new THREE.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.38,depthWrite:false});
+const particles=new THREE.Points(pointsGeometry,particlesMaterial);scene.add(particles);
+const geometry=new THREE.SphereGeometry(7.5,24,18);
+const material=new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.6});
+const core=new THREE.Mesh(geometry,material);scene.add(core);
+const stage=document.querySelector('.model-stage');
+function placeCore(lang=root.lang){const mobile=window.innerWidth<650;const stageRect=stage.getBoundingClientRect();const heroRect=hero.getBoundingClientRect();const depth=34;const visibleHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*depth;const visibleWidth=visibleHeight*camera.aspect;const centerX=stageRect.left+stageRect.width/2-heroRect.left;const centerY=stageRect.top+stageRect.height/2-heroRect.top;const x=(centerX/heroRect.width-.5)*visibleWidth;const y=(.5-centerY/heroRect.height)*visibleHeight;core.position.set(x,y,-3);core.scale.setScalar(mobile?.66:1)}
+placeCore();
+let mx=0,my=0,tx=0,ty=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*.55;my=((e.clientY-r.top)/r.height-.5)*.35},{passive:true});
+let heroVisible=true;const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting},{threshold:0});heroObserver.observe(hero);
+function animate(){if(!hero.isConnected)return;requestAnimationFrame(animate);if(!heroVisible)return;tx+=(mx-tx)*.018;ty+=(my-ty)*.018;core.rotation.x+=.0018+ty*.003;core.rotation.y+=.0025+tx*.003;particles.rotation.y+=.00035;particles.rotation.x=ty*.08;camera.position.x=tx*1.2;camera.position.y=-ty*.8;camera.lookAt(0,0,0);renderer.render(scene,camera)}
+animate();window.portfolioScene={material,particlesMaterial,placeCore};setTheme(root.dataset.theme);if(root.dataset.theme==='light'){material.opacity=.42;particlesMaterial.opacity=.28}
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);placeCore()}
+window.addEventListener('resize',resize,{passive:true});
+}catch(e){canvas.style.display='none'}
+}
 })();
 </script>
 </body>
