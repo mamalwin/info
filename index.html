@@ -111,7 +111,29 @@ html[lang="fa"] .skill h3{font-family:"Vazirmatn",sans-serif}
 .project-card p{font-size:12px;color:var(--muted);max-width:670px;line-height:2.1}
 .project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
 .project-tags span{font:700 10px "DM Sans",sans-serif;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
-.project-link{width:45px;height:45px;border:1px solid var(--line2);border-radius:14px;display:grid;place-items:center;font:700 19px "DM Sans",sans-serif;transition:background .2s,transform .2s}
+.project-link{
+  width:auto;
+  min-height:45px;
+  padding:0 16px;
+  border:1px solid var(--line2);
+  border-radius:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font:700 12px "DM Sans","Vazirmatn",sans-serif;
+  white-space:nowrap;
+  transition:background .2s,transform .2s,color .2s;
+}
+.project-link:hover{
+  background:var(--text);
+  color:var(--bg);
+  transform:translateY(-3px);
+}
+.project-link .out{
+  font:700 16px "DM Sans",sans-serif;
+  line-height:1;
+}
 .project-link:hover{background:var(--text);color:var(--bg);transform:translateY(-3px)}
 .certificate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .certificate{padding:23px;min-height:185px;transition:transform .25s,border .25s}
@@ -222,7 +244,10 @@ html[lang="en"] .contact-link:hover{transform:translateX(3px)}
 <article class="panel project-card reveal">
 <div class="project-symbol"><img src="https://cdn.imgurl.ir/uploads/d82960_.jpg" alt="PasBan profile" loading="lazy"></div>
 <div class="project-main"><div class="project-type" data-fa="ربات مدیریت گروه · بله" data-en="Group management bot · Bale">ربات مدیریت گروه · بله</div><h3>PasBan Manager</h3><p data-fa="پاسبان، ربات مدیریت گروه در پیام‌رسان بله است که برای نظم‌دهی، مدیریت اعضا و فراهم‌کردن محیطی امن‌تر و منظم‌تر برای گروه‌ها طراحی شده است." data-en="PasBan is a Bale group management bot designed to help administrators organize communities, manage members, and maintain a safer, more orderly group environment.">پاسبان، ربات مدیریت گروه در پیام‌رسان بله است که برای نظم‌دهی، مدیریت اعضا و فراهم‌کردن محیطی امن‌تر و منظم‌تر برای گروه‌ها طراحی شده است.</p><div class="project-tags"><span>Python</span><span data-fa="مدیریت گروه" data-en="Group management">مدیریت گروه</span><span data-fa="ربات بله" data-en="Bale bot">ربات بله</span></div></div>
-<a class="project-link" href="https://ble.ir/PasBanRobot" target="_blank" rel="noopener noreferrer" aria-label="Open PasBan Manager">↗</a>
+<a class="project-link" href="https://ble.ir/PasBanRobot" target="_blank" rel="noopener noreferrer" aria-label="Open PasBan Manager">
+  <span data-fa="مشاهده پروژه" data-en="View project">مشاهده پروژه</span>
+  <span class="out">↗</span>
+</a>
 </article>
 </div>
 </div>
@@ -321,7 +346,22 @@ const geometry=new THREE.SphereGeometry(7.5,24,18);
 const material=new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.6});
 const core=new THREE.Mesh(geometry,material);scene.add(core);
 const stage=document.querySelector('.model-stage');
-function placeCore(lang=root.lang){const mobile=window.innerWidth<650;const stageRect=stage.getBoundingClientRect();const heroRect=hero.getBoundingClientRect();const depth=34;const visibleHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*depth;const visibleWidth=visibleHeight*camera.aspect;const centerX=stageRect.left+stageRect.width/2-heroRect.left;const centerY=stageRect.top+stageRect.height/2-heroRect.top;const x=(centerX/heroRect.width-.5)*visibleWidth;const y=(.5-centerY/heroRect.height)*visibleHeight;core.position.set(x,y,-3);core.scale.setScalar(mobile?.66:1)}
+function placeCore(lang=root.lang){
+  const mobile=window.innerWidth<650;
+  const stageRect=stage.getBoundingClientRect();
+  const heroRect=hero.getBoundingClientRect();
+  const depth=34;
+  const visibleHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*depth;
+  const visibleWidth=visibleHeight*camera.aspect;
+  const centerX = mobile
+    ? heroRect.width/2
+    : stageRect.left + stageRect.width/2 - heroRect.left;
+  const centerY = stageRect.top + stageRect.height/2 - heroRect.top;
+  const x = (centerX/heroRect.width - 0.5) * visibleWidth;
+  const y = (0.5 - centerY/heroRect.height) * visibleHeight;
+  core.position.set(x, y, -3);
+  core.scale.setScalar(mobile ? 0.66 : 1);
+}
 placeCore();
 let mx=0,my=0,tx=0,ty=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*.55;my=((e.clientY-r.top)/r.height-.5)*.35},{passive:true});
 let heroVisible=true;const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting},{threshold:0});heroObserver.observe(hero);
